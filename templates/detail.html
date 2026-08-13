@@ -1,0 +1,66 @@
+{%extends 'base.html'%}
+{%block content%}
+
+{%include 'nav.html'%}
+
+
+<div class="col-md-4 mt-4">
+
+  
+    <!-- Side Widget -->
+    <div class="card my-4">
+      <span class="border border-primary">       
+      <h5 class="card-header" class="font-weight-bolder"> User Details </h5>
+      
+      <div class="card-body">
+        <p class="font-weight-bold">Username : {{request.user}}</p>
+        <p class="font-weight-bold">Email : {{user.email }}</p>
+        
+      </div>
+      </span>
+    </div>
+
+  </div>
+
+
+
+{%for entry in read%}
+
+
+
+
+    <!-- Blog Post -->
+    <div class="card mb-4">
+      <span class="border border-info">
+        <img class="card-img-top" src="{{entry.entry_image.url}}" alt="Card image cap" height="500" width="500">
+        <div class="card-body">
+          <h3 class="card-title">{{entry.entry_title}}</h3>
+          <p class="card-text">{{entry.entry_text|linebreaks}}</p>
+          
+        </div>
+        <div class="card-footer text-muted">
+  
+          Posted on {{entry.entry_date}} by
+          <a>{{entry.entry_author}}</a><br>
+
+          {%if entry.entry_author == request.user%}
+
+          <a class="btn btn-primary" href="{%url 'update' entry.id%}" role="button">Edit</a>
+
+          
+          <a class="btn btn-danger" href="{%url 'Destroy' entry.id%}" role="button">Delete</a>
+          
+          {%endif%}
+          
+          
+
+        </div>
+        </span>
+      </div>
+  
+{%endfor%}
+
+
+
+{%endblock%}
+
