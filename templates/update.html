@@ -1,0 +1,13 @@
+{%extends 'base.html'%}
+
+{%block content%}
+
+{%include 'nav.html'%}
+
+<form method="POST" enctype="multipart/form-data">
+    {%csrf_token%}
+    {{update.as_p}}
+    <button type="submit" class="btn btn-primary">Update Details</button>
+</form>
+
+{%endblock%}

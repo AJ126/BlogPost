@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="navbar-brand" >MyBlog</div>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="{%url 'home'%}">Home <span class="sr-only">(current)</span></a>
+        </li>
+        {%if request.user.is_authenticated%}
+        <li class="nav-item active">
+            <a class="nav-link" href="{%url 'logout'%}">LogOut</a>
+          </li>
+        <li class="nav-item dropdown active">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            More
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <a class="dropdown-item" href="{%url 'post_blog'%}">Post New Blog</a>
+            <a class="dropdown-item" href="{%url 'detail'%}">View Blogs</a>
+            <div class="dropdown-divider"></div>
+           
+          </div>
+        </li>
+        {%else%}
+        
+        <li class="nav-item">
+            <a class="nav-link" href="{%url 'login'%}">LogIn</a>
+          </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{%url 'signup'%}">SignUp</a>
+          </li>
+          {%endif%}
+      </ul>
+      
+      </form>
+    </div>
+  </nav>

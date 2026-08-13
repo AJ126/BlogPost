@@ -1,0 +1,24 @@
+{%extends 'base.html'%}
+
+{%block content%}
+
+{%include 'nav.html'%}
+
+<h2>SignUp</h2>
+<form method="POST">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit" class="btn btn-primary">SignUp</button>
+    <a class="btn btn-success" href="{%url 'login'%}" role="button">Already have an account.?</a>
+</form>
+<br>
+<footer class="py-5 bg-dark">
+    <div class="container">
+      
+      <p class="m-0 text-center text-white">Copyright &copy; Your Website 2020</p>
+      <p class="m-0 text-center text-white">Maxgen Technology</p>
+      
+    </div>
+</footer>
+
+{%endblock%}
